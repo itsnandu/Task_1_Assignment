@@ -147,24 +147,4 @@ fig.tight_layout()
 fig.savefig(OUT_DIR / "chart2_actual_vs_promised_days.png", dpi=150)
 plt.close(fig)
 
-# Chart 3: data-quality funnel – why records were excluded
-reasons = df["eligibility"].value_counts()
-funnel = pd.Series({
-    "Raw rows": len(raw),
-    "Duplicates": rows_before - len(df),
-    **{k: v for k, v in reasons.items() if k != "Eligible"},
-    "Eligible": reasons.get("Eligible", 0),
-})
-fig, ax = plt.subplots(figsize=(7, 4.5))
-colors = [BLUE] + [BROWN] * (len(funnel) - 2) + [YELLOW]
-ax.barh(funnel.index[::-1], funnel.values[::-1], color=colors[::-1])
-for i, v in enumerate(funnel.values[::-1]):
-    ax.text(v + 0.1, i, str(v), va="center")
-ax.set_xlabel("Rows / orders")
-ax.set_title("From raw data to eligible orders: exclusion reasons")
-ax.spines[["top", "right"]].set_visible(False)
-fig.tight_layout()
-fig.savefig(OUT_DIR / "chart3_data_quality_funnel.png", dpi=150)
-plt.close(fig)
-
 print(f"Charts and CSVs saved to: {OUT_DIR}")
