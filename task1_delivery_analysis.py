@@ -58,9 +58,7 @@ df = (df.sort_values(["order_id", "updated_at"])
         .reset_index(drop=True))
 print(f"Duplicates removed: {rows_before - len(df)}  ->  {len(df)} unique orders\n")
 
-# ---------------------------------------------------------------------------
 # 4. Metric calculation
-# ---------------------------------------------------------------------------
 df["actual_transit_days"] = (df["delivered_at"] - df["shipped_at"]).dt.days
 df["delivery_status"] = df.apply(
     lambda r: ("On Time" if r["actual_transit_days"] <= r["promised_days"] else "Late")
@@ -68,9 +66,7 @@ df["delivery_status"] = df.apply(
     axis=1,
 )
 
-# ---------------------------------------------------------------------------
 # 5. Eligibility rules (first failing rule is recorded as the exclusion reason)
-# ---------------------------------------------------------------------------
 def exclusion_reason(r):
     if r["is_test_order"]:
         return "Test order"
